@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisan Mitra AI - Farmer Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-area">
+                <i class="fa-solid fa-leaf text-green"></i>
+                <h1 id="app-title">Kisan Mitra AI</h1>
+            </div>
+            <button id="lang-toggle" class="btn-lang">தமிழ்</button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Weather Widget -->
+            <section class="widget weather-widget" id="weather-section">
+                <div class="weather-header">
+                    <h2><i class="fa-solid fa-cloud-sun"></i> <span id="weather-title">Weather Info</span></h2>
+                </div>
+                <div id="weather-content" class="weather-content">
+                    <p id="weather-loading" class="loading-text">Loading weather data...</p>
+                    <div class="weather-grid hidden" id="weather-grid">
+                        <div class="weather-item">
+                            <i class="fa-solid fa-temperature-half txt-orange"></i>
+                            <div>
+                                <span class="weather-label" id="lbl-temp">Temperature</span>
+                                <strong id="val-temp">--°C</strong>
+                            </div>
+                        </div>
+                        <div class="weather-item">
+                            <i class="fa-solid fa-droplet txt-blue"></i>
+                            <div>
+                                <span class="weather-label" id="lbl-humidity">Humidity</span>
+                                <strong id="val-humidity">--%</strong>
+                            </div>
+                        </div>
+                        <div class="weather-item">
+                            <i class="fa-solid fa-cloud-rain txt-gray"></i>
+                            <div>
+                                <span class="weather-label" id="lbl-rain">Rainfall</span>
+                                <strong id="val-rain">-- mm</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="weather-advice hidden" id="weather-advice-box">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <span id="weather-advice-text">Advice goes here</span>
+                </div>
+            </section>
+
+            <!-- Chat / Assistant Widget -->
+            <section class="widget chat-widget">
+                <div class="chat-header">
+                    <h2><i class="fa-solid fa-robot"></i> <span id="chat-title">AI Assistant</span></h2>
+                </div>
+                <div class="chat-history" id="chat-history"></div>
+                <div class="chat-input-area">
+                    <button class="btn-icon mic-btn" id="mic-btn" aria-label="Microphone">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+                    <input type="text" id="chat-input" placeholder="Ask your farming query..." autocomplete="off">
+                    <button class="btn-icon send-btn" id="send-btn" aria-label="Send">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Schemes Widget -->
+            <section class="widget schemes-widget">
+                <div class="schemes-header">
+                    <h2><i class="fa-solid fa-hand-holding-dollar"></i> <span id="schemes-title">Government Schemes</span></h2>
+                </div>
+                <div class="schemes-carousel" id="schemes-container">
+                    <!-- Cards will be injected by JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
